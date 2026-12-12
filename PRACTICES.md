@@ -488,6 +488,37 @@ Rules:
 - Borrowed from: Ana Tudor, @anatudor on X, 2025-03-29
 - Docs: [MDN: grid-area](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-area) · [MDN: place-self](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-self)
 
+### Vertical centering with `align-content`
+
+Use it whenever the content of a box sits in the middle of a box taller than it, such as the text of a hero, an empty state or a cover. It replaces a flex or grid container that is there only to center, and the wrapper inside it that keeps several children stacked.
+
+```css
+.hero {
+  min-block-size: 60svh;
+  align-content: center;
+}
+```
+
+Why it works:
+
+- `align-content` works on a plain block container. It moves all the content of the box as one group. The children stay in normal flow, stacked, with their margins.
+- It does something only when the box is taller than its content. `min-block-size` gives it that height and lets it grow when the content is longer.
+- Any value other than `normal` makes the box a new block formatting context. A child's margin stays inside the box and no longer collapses through its edge.
+- Plain `center` is already safe on a block container. Content taller than the box starts at its top edge, so it needs no `safe` from [Safe alignment](#safe-alignment).
+
+Rules:
+
+- It centers in the block axis only. The children keep their full width. To center text across as well, add `text-align: center`.
+- Write `min-block-size`, never `block-size`. A fixed height cuts off long content.
+- It centers everything in the box, header and footer included. To center one item between a header and a footer, use [Push one item away with an auto margin](#push-one-item-away-with-an-auto-margin).
+- In a pass over existing CSS, look for `display: grid; place-items: center` and `display: flex` with `justify-content: center` in a column, along with the wrapper inside them. Where the container is there only to center vertically, replace it with `align-content: center` and remove the wrapper. Keep flex or grid where children sit in a row or must shrink to their content.
+
+Support: Chrome 123, Firefox 125, Safari 17.4. `svh` in Chrome 108, Firefox 101, Safari 15.4.
+
+- Borrowed from: Rachel Andrew, [align-content in block layout](https://rachelandrew.co.uk/archives/2023/12/19/align-content-in-block-layout/), 2023-12-19
+- Background: Rachel Andrew, [align-content in block layout](https://web.dev/blog/align-content-block), web.dev, 2024-04-17
+- Docs: [MDN: align-content](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content) · [CSS Box Alignment 3: block containers](https://drafts.csswg.org/css-align-3/#align-block)
+
 ### Safe alignment
 
 Use it wherever content is centered or end-aligned in a container that can become too small, such as a tab row, a toolbar or a vertically centered modal.
@@ -656,6 +687,7 @@ Rules:
 - Write `min-block-size`, never `block-size`. A fixed height cuts off long content.
 - This is a flex technique. In a grid column the spare height goes to the rows first and every child grows.
 - It replaces a spacer element, `space-between` on a container with more than two children, and a wrapper around the group that should stay together.
+- To center all the content of a box, with nothing above or below it, use [Vertical centering with `align-content`](#vertical-centering-with-align-content). It needs no flex.
 
 Support: auto margins work wherever flexbox does. `margin-block` in Chrome 87, Firefox 66, Safari 14.1. `svh` in Chrome 108, Firefox 101, Safari 15.4.
 
