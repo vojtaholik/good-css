@@ -92,6 +92,7 @@ Rules:
 - Write `min-block-size`, never `block-size`. A fixed height cuts off long content.
 - This is a flex technique. In a grid column the spare height goes to the rows first and every child grows.
 - It replaces a spacer element, `space-between` on a container with more than two children, and a wrapper around the group that should stay together.
+- To center the whole group, use "Vertical centering with `align-content`" (`layout.md`).
 
 Support: auto margins work wherever flexbox does. `margin-block` in Chrome 87, Firefox 66, Safari 14.1. `svh` in Chrome 108, Firefox 101, Safari 15.4.
 

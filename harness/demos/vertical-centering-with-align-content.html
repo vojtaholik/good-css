@@ -1,0 +1,35 @@
+<template data-specimen data-height="460">
+  The space above the label matches the space below the button. Narrow the frame until the text needs more than 60svh. The hero grows to fit all four children.
+</template>
+
+<style>
+  @layer demo {
+    body {
+      padding: 1.5rem;
+    }
+
+    .hero {
+      padding-inline: 1.5rem;
+    }
+
+    /* Plain block margins between the children, which the hero keeps. */
+    .hero > * + * {
+      margin-block-start: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero p:not(.label) {
+      max-inline-size: 40ch;
+    }
+  }
+</style>
+
+<section class="hero box">
+  <p class="label">.hero, 60svh, display: block</p>
+  <h1>A title in the middle</h1>
+  <p>Every child stays in normal flow. The box moves them as one group, and the space above and below them is equal.</p>
+  <button>Get started</button>
+</section>

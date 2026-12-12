@@ -488,6 +488,37 @@ Rules:
 - Borrowed from: Ana Tudor, @anatudor on X, 2025-03-29
 - Docs: [MDN: grid-area](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-area) · [MDN: place-self](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-self)
 
+### Vertical centering with `align-content`
+
+Use it to center the contents of a hero, an empty state or a cover vertically as one group. The children stay in normal flow without a wrapper.
+
+```css
+.hero {
+  min-block-size: 60svh;
+  align-content: center;
+}
+```
+
+Why it works:
+
+- On a plain block container, `align-content: center` splits the spare height evenly above and below the content. The heading, paragraph and button keep their usual sizes and spacing.
+- The container establishes a new block formatting context. A child's margin no longer collapses through the container's edge.
+- On a block container that doesn't scroll in the block axis, plain `center` is already safe. If the content is taller than the box, it starts at the top. For scroll containers, see [Safe alignment](#safe-alignment).
+
+Rules:
+
+- Centering needs spare height. Use `min-block-size` when you set the height so the box can grow with the content.
+- This centers along the block axis only. To center the text horizontally too, add `text-align: center`.
+- To center one item between a header and a footer, use [Push one item away with an auto margin](#push-one-item-away-with-an-auto-margin).
+- Replace flex or grid only when its sole job is vertical centering. Keep it if the layout also relies on `gap`, item sizing or horizontal alignment.
+- Remove a wrapper only if it exists solely to group the children for centering. Keep it if it also limits the line length, adds padding or serves another purpose.
+
+Support: Chrome 123, Firefox 125, Safari 17.4. `svh` in Chrome 108, Firefox 101, Safari 15.4.
+
+- Borrowed from: Rachel Andrew, [align-content in block layout](https://rachelandrew.co.uk/archives/2023/12/19/align-content-in-block-layout/), 2023-12-19 · Suggested by [TheBenMeadows in #7](https://github.com/vojtaholik/good-css/issues/7)
+- Background: Rachel Andrew, [align-content in block layout](https://web.dev/blog/align-content-block), web.dev, 2024-04-17
+- Docs: [MDN: align-content](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content) · [CSS Box Alignment 3: block containers](https://drafts.csswg.org/css-align-3/#align-block)
+
 ### Safe alignment
 
 Use it wherever content is centered or end-aligned in a container that can become too small, such as a tab row, a toolbar or a vertically centered modal.
@@ -656,6 +687,7 @@ Rules:
 - Write `min-block-size`, never `block-size`. A fixed height cuts off long content.
 - This is a flex technique. In a grid column the spare height goes to the rows first and every child grows.
 - It replaces a spacer element, `space-between` on a container with more than two children, and a wrapper around the group that should stay together.
+- To center the whole group, use [Vertical centering with `align-content`](#vertical-centering-with-align-content).
 
 Support: auto margins work wherever flexbox does. `margin-block` in Chrome 87, Firefox 66, Safari 14.1. `svh` in Chrome 108, Firefox 101, Safari 15.4.
 

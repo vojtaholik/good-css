@@ -164,6 +164,27 @@ Rules:
 - A layer later in the DOM paints on top. Use `z-index` only to change that order.
 - Keep `position: absolute` for a layer that must not affect the container's size.
 
+## Vertical centering with `align-content`
+
+Use it to center the contents of a hero, an empty state or a cover vertically as one group. The children stay in normal flow without a wrapper.
+
+```css
+.hero {
+  min-block-size: 60svh;
+  align-content: center;
+}
+```
+
+Rules:
+
+- Centering needs spare height. Use `min-block-size` when you set the height so the box can grow with the content.
+- This centers along the block axis only. To center the text horizontally too, add `text-align: center`.
+- To center one item between a header and a footer, use "Push one item away with an auto margin" (`spacing-and-shape.md`).
+- Replace flex or grid only when its sole job is vertical centering. Keep it if the layout also relies on `gap`, item sizing or horizontal alignment.
+- Remove a wrapper only if it exists solely to group the children for centering. Keep it if it also limits the line length, adds padding or serves another purpose.
+
+Support: Chrome 123, Firefox 125, Safari 17.4. `svh` in Chrome 108, Firefox 101, Safari 15.4.
+
 ## Safe alignment
 
 Use it wherever content is centered or end-aligned in a container that can become too small, such as a tab row, a toolbar or a vertically centered modal.
